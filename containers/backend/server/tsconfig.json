@@ -18,7 +18,9 @@
     "src/**/*.ts",
     "tests/**/*.ts",
     "api/**/*.ts",
-    "requests/**/*.ts"
+    "requests/**/*.ts",
+    "drizzle.config.ts",
+    "database/**/*.ts"
   ], // Include source and test files
   "exclude": ["node_modules"] // Exclude node_modules
 }

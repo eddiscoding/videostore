@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Fastify Template API",
+    "title": "Videostore Backend API",
     "description": "API documentation using Swagger",
     "version": "1.0.0"
   },
@@ -11,12 +11,96 @@
   "paths": {
     "/": {
       "get": {
-        "description": "Welcome endpoint",
+        "description": "Healtchcheck Endpoint",
         "responses": {
           "200": {
             "description": "Default Response",
             "content": {
-              "application/json": {}
+              "application/json": {
+                "schema": {
+                  "~standard": {
+                    "vendor": "zod",
+                    "version": 1
+                  },
+                  "def": {
+                    "type": "object",
+                    "shape": {
+                      "statusCode": {
+                        "~standard": {
+                          "vendor": "zod",
+                          "version": 1
+                        },
+                        "def": {
+                          "type": "number",
+                          "checks": [
+                            {
+                              "~standard": {
+                                "vendor": "zod",
+                                "version": 1
+                              },
+                              "def": {
+                                "type": "number",
+                                "check": "number_format",
+                                "abort": false,
+                                "format": "safeint"
+                              },
+                              "type": "number",
+                              "minValue": -9007199254740991,
+                              "maxValue": 9007199254740991,
+                              "isInt": true,
+                              "isFinite": true,
+                              "format": "safeint"
+                            },
+                            {},
+                            {}
+                          ]
+                        },
+                        "type": "number",
+                        "minValue": 100,
+                        "maxValue": 599,
+                        "isInt": true,
+                        "isFinite": true,
+                        "format": "safeint"
+                      },
+                      "error": {
+                        "~standard": {
+                          "vendor": "zod",
+                          "version": 1
+                        },
+                        "def": {
+                          "type": "default",
+                          "innerType": {
+                            "~standard": {
+                              "vendor": "zod",
+                              "version": 1
+                            },
+                            "def": {
+                              "type": "boolean"
+                            },
+                            "type": "boolean"
+                          },
+                          "defaultValue": false
+                        },
+                        "type": "default"
+                      },
+                      "message": {
+                        "~standard": {
+                          "vendor": "zod",
+                          "version": 1
+                        },
+                        "def": {
+                          "type": "string"
+                        },
+                        "type": "string",
+                        "format": null,
+                        "minLength": null,
+                        "maxLength": null
+                      }
+                    }
+                  },
+                  "type": "object"
+                }
+              }
             }
           },
           "400": {
@@ -38,14 +122,35 @@
                         },
                         "def": {
                           "type": "number",
-                          "checks": [{}]
+                          "checks": [
+                            {
+                              "~standard": {
+                                "vendor": "zod",
+                                "version": 1
+                              },
+                              "def": {
+                                "type": "number",
+                                "check": "number_format",
+                                "abort": false,
+                                "format": "safeint"
+                              },
+                              "type": "number",
+                              "minValue": -9007199254740991,
+                              "maxValue": 9007199254740991,
+                              "isInt": true,
+                              "isFinite": true,
+                              "format": "safeint"
+                            },
+                            {},
+                            {}
+                          ]
                         },
                         "type": "number",
-                        "minValue": 0,
-                        "maxValue": null,
-                        "isInt": false,
+                        "minValue": 100,
+                        "maxValue": 599,
+                        "isInt": true,
                         "isFinite": true,
-                        "format": null
+                        "format": "safeint"
                       },
                       "error": {
                         "~standard": {
@@ -53,12 +158,20 @@
                           "version": 1
                         },
                         "def": {
-                          "type": "string"
+                          "type": "default",
+                          "innerType": {
+                            "~standard": {
+                              "vendor": "zod",
+                              "version": 1
+                            },
+                            "def": {
+                              "type": "boolean"
+                            },
+                            "type": "boolean"
+                          },
+                          "defaultValue": false
                         },
-                        "type": "string",
-                        "format": null,
-                        "minLength": null,
-                        "maxLength": null
+                        "type": "default"
                       },
                       "message": {
                         "~standard": {
@@ -99,14 +212,35 @@
                         },
                         "def": {
                           "type": "number",
-                          "checks": [{}]
+                          "checks": [
+                            {
+                              "~standard": {
+                                "vendor": "zod",
+                                "version": 1
+                              },
+                              "def": {
+                                "type": "number",
+                                "check": "number_format",
+                                "abort": false,
+                                "format": "safeint"
+                              },
+                              "type": "number",
+                              "minValue": -9007199254740991,
+                              "maxValue": 9007199254740991,
+                              "isInt": true,
+                              "isFinite": true,
+                              "format": "safeint"
+                            },
+                            {},
+                            {}
+                          ]
                         },
                         "type": "number",
-                        "minValue": 0,
-                        "maxValue": null,
-                        "isInt": false,
+                        "minValue": 100,
+                        "maxValue": 599,
+                        "isInt": true,
                         "isFinite": true,
-                        "format": null
+                        "format": "safeint"
                       },
                       "error": {
                         "~standard": {
@@ -114,12 +248,20 @@
                           "version": 1
                         },
                         "def": {
-                          "type": "string"
+                          "type": "default",
+                          "innerType": {
+                            "~standard": {
+                              "vendor": "zod",
+                              "version": 1
+                            },
+                            "def": {
+                              "type": "boolean"
+                            },
+                            "type": "boolean"
+                          },
+                          "defaultValue": false
                         },
-                        "type": "string",
-                        "format": null,
-                        "minLength": null,
-                        "maxLength": null
+                        "type": "default"
                       },
                       "message": {
                         "~standard": {
@@ -144,9 +286,9 @@
         }
       }
     },
-    "/example": {
+    "/api/v1/auth/register": {
       "post": {
-        "description": "Example endpoint",
+        "description": "Register new user in the application",
         "requestBody": {
           "content": {
             "application/json": {
@@ -158,7 +300,38 @@
                 "def": {
                   "type": "object",
                   "shape": {
-                    "name": {
+                    "email": {
+                      "~standard": {
+                        "vendor": "zod",
+                        "version": 1
+                      },
+                      "def": {
+                        "type": "string",
+                        "format": "email",
+                        "check": "string_format",
+                        "abort": false,
+                        "pattern": {}
+                      },
+                      "type": "string",
+                      "format": "email",
+                      "minLength": null,
+                      "maxLength": null
+                    },
+                    "password": {
+                      "~standard": {
+                        "vendor": "zod",
+                        "version": 1
+                      },
+                      "def": {
+                        "type": "string",
+                        "checks": [{}, {}, {}]
+                      },
+                      "type": "string",
+                      "format": "regex",
+                      "minLength": 8,
+                      "maxLength": 50
+                    },
+                    "fullName": {
                       "~standard": {
                         "vendor": "zod",
                         "version": 1
@@ -171,22 +344,6 @@
                       "format": null,
                       "minLength": 1,
                       "maxLength": null
-                    },
-                    "age": {
-                      "~standard": {
-                        "vendor": "zod",
-                        "version": 1
-                      },
-                      "def": {
-                        "type": "number",
-                        "checks": [{}, {}]
-                      },
-                      "type": "number",
-                      "minValue": 0,
-                      "maxValue": 150,
-                      "isInt": false,
-                      "isFinite": true,
-                      "format": null
                     }
                   }
                 },
@@ -208,6 +365,64 @@
                   "def": {
                     "type": "object",
                     "shape": {
+                      "statusCode": {
+                        "~standard": {
+                          "vendor": "zod",
+                          "version": 1
+                        },
+                        "def": {
+                          "type": "number",
+                          "checks": [
+                            {
+                              "~standard": {
+                                "vendor": "zod",
+                                "version": 1
+                              },
+                              "def": {
+                                "type": "number",
+                                "check": "number_format",
+                                "abort": false,
+                                "format": "safeint"
+                              },
+                              "type": "number",
+                              "minValue": -9007199254740991,
+                              "maxValue": 9007199254740991,
+                              "isInt": true,
+                              "isFinite": true,
+                              "format": "safeint"
+                            },
+                            {},
+                            {}
+                          ]
+                        },
+                        "type": "number",
+                        "minValue": 100,
+                        "maxValue": 599,
+                        "isInt": true,
+                        "isFinite": true,
+                        "format": "safeint"
+                      },
+                      "error": {
+                        "~standard": {
+                          "vendor": "zod",
+                          "version": 1
+                        },
+                        "def": {
+                          "type": "default",
+                          "innerType": {
+                            "~standard": {
+                              "vendor": "zod",
+                              "version": 1
+                            },
+                            "def": {
+                              "type": "boolean"
+                            },
+                            "type": "boolean"
+                          },
+                          "defaultValue": false
+                        },
+                        "type": "default"
+                      },
                       "message": {
                         "~standard": {
                           "vendor": "zod",
@@ -220,63 +435,6 @@
                         "format": null,
                         "minLength": null,
                         "maxLength": null
-                      },
-                      "data": {
-                        "~standard": {
-                          "vendor": "zod",
-                          "version": 1
-                        },
-                        "def": {
-                          "type": "object",
-                          "shape": {
-                            "name": {
-                              "~standard": {
-                                "vendor": "zod",
-                                "version": 1
-                              },
-                              "def": {
-                                "type": "string"
-                              },
-                              "type": "string",
-                              "format": null,
-                              "minLength": null,
-                              "maxLength": null
-                            },
-                            "age": {
-                              "~standard": {
-                                "vendor": "zod",
-                                "version": 1
-                              },
-                              "def": {
-                                "type": "number",
-                                "checks": []
-                              },
-                              "type": "number",
-                              "minValue": null,
-                              "maxValue": null,
-                              "isInt": false,
-                              "isFinite": true,
-                              "format": null
-                            },
-                            "timestamp": {
-                              "~standard": {
-                                "vendor": "zod",
-                                "version": 1
-                              },
-                              "def": {
-                                "type": "number",
-                                "checks": []
-                              },
-                              "type": "number",
-                              "minValue": null,
-                              "maxValue": null,
-                              "isInt": false,
-                              "isFinite": true,
-                              "format": null
-                            }
-                          }
-                        },
-                        "type": "object"
                       }
                     }
                   },
@@ -304,14 +462,35 @@
                         },
                         "def": {
                           "type": "number",
-                          "checks": [{}]
+                          "checks": [
+                            {
+                              "~standard": {
+                                "vendor": "zod",
+                                "version": 1
+                              },
+                              "def": {
+                                "type": "number",
+                                "check": "number_format",
+                                "abort": false,
+                                "format": "safeint"
+                              },
+                              "type": "number",
+                              "minValue": -9007199254740991,
+                              "maxValue": 9007199254740991,
+                              "isInt": true,
+                              "isFinite": true,
+                              "format": "safeint"
+                            },
+                            {},
+                            {}
+                          ]
                         },
                         "type": "number",
-                        "minValue": 0,
-                        "maxValue": null,
-                        "isInt": false,
+                        "minValue": 100,
+                        "maxValue": 599,
+                        "isInt": true,
                         "isFinite": true,
-                        "format": null
+                        "format": "safeint"
                       },
                       "error": {
                         "~standard": {
@@ -319,12 +498,20 @@
                           "version": 1
                         },
                         "def": {
-                          "type": "string"
+                          "type": "default",
+                          "innerType": {
+                            "~standard": {
+                              "vendor": "zod",
+                              "version": 1
+                            },
+                            "def": {
+                              "type": "boolean"
+                            },
+                            "type": "boolean"
+                          },
+                          "defaultValue": false
                         },
-                        "type": "string",
-                        "format": null,
-                        "minLength": null,
-                        "maxLength": null
+                        "type": "default"
                       },
                       "message": {
                         "~standard": {
@@ -365,14 +552,35 @@
                         },
                         "def": {
                           "type": "number",
-                          "checks": [{}]
+                          "checks": [
+                            {
+                              "~standard": {
+                                "vendor": "zod",
+                                "version": 1
+                              },
+                              "def": {
+                                "type": "number",
+                                "check": "number_format",
+                                "abort": false,
+                                "format": "safeint"
+                              },
+                              "type": "number",
+                              "minValue": -9007199254740991,
+                              "maxValue": 9007199254740991,
+                              "isInt": true,
+                              "isFinite": true,
+                              "format": "safeint"
+                            },
+                            {},
+                            {}
+                          ]
                         },
                         "type": "number",
-                        "minValue": 0,
-                        "maxValue": null,
-                        "isInt": false,
+                        "minValue": 100,
+                        "maxValue": 599,
+                        "isInt": true,
                         "isFinite": true,
-                        "format": null
+                        "format": "safeint"
                       },
                       "error": {
                         "~standard": {
@@ -380,12 +588,20 @@
                           "version": 1
                         },
                         "def": {
-                          "type": "string"
+                          "type": "default",
+                          "innerType": {
+                            "~standard": {
+                              "vendor": "zod",
+                              "version": 1
+                            },
+                            "def": {
+                              "type": "boolean"
+                            },
+                            "type": "boolean"
+                          },
+                          "defaultValue": false
                         },
-                        "type": "string",
-                        "format": null,
-                        "minLength": null,
-                        "maxLength": null
+                        "type": "default"
                       },
                       "message": {
                         "~standard": {
@@ -413,7 +629,7 @@
   },
   "servers": [
     {
-      "url": "http://localhost:3000"
+      "url": "https://api.videostore.localhost"
     }
   ]
 }

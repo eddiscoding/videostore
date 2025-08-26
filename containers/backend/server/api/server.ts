@@ -3,10 +3,11 @@ import swaggerUi from "@fastify/swagger-ui";
 import fastify from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import {
+  jsonSchemaTransform,
   serializerCompiler,
   validatorCompiler,
 } from "fastify-type-provider-zod";
-import { env } from "@/api/env";
+import { drizzlePlugin } from "./plugins/fastify.drizzle";
 import { routes } from "./routes";
 
 export async function buildServer() {
@@ -27,10 +28,11 @@ export async function buildServer() {
       },
       servers: [
         {
-          url: `http://${env.HOST}:${env.PORT}`,
+          url: `https://api.videostore.localhost`,
         },
       ],
     },
+    transform: jsonSchemaTransform,
   });
 
   await server.register(swaggerUi, {
@@ -40,6 +42,14 @@ export async function buildServer() {
       deepLinking: false,
     },
   });
+
+  // Register our (custom!) Drizzle plugin
+  await server.register(drizzlePlugin);
+
+  // Check if Fastify has been properly set
+  if (server.database) {
+    console.info("Drizzle ORM has been added correctly as a plugin");
+  }
 
   // Register routes
   await server.register(routes);

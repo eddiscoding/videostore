@@ -1,17 +1,21 @@
-import { env } from "@/api/env";
+import { getEnv } from "@/api/env";
 import { buildServer } from "./server";
 
-export const start = async () => {
+const start = async () => {
   const server = await buildServer();
 
   try {
-    await server.listen({ port: env.PORT, host: env.HOST }); // listen on all interfaces, this will make your server accessible from other devices
-    console.log(`Server is running on http://${env.HOST}:${env.PORT}`);
+    await server.listen({ port: Number(getEnv().PORT), host: getEnv().HOST }); // listen on all interfaces, this will make your server accessible from other devices
     console.log(
-      `API documentation available at http://http://${env.HOST}:${env.PORT}/docs`,
+      `Server is running on http://${getEnv().HOST}:${getEnv().PORT}`,
+    );
+    console.log(
+      `API documentation available at http://${getEnv().HOST}:${getEnv().PORT}/docs`,
     );
   } catch (err) {
     server.log.error(err);
     process.exit(1);
   }
 };
+
+start();

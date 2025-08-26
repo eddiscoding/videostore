@@ -1,38 +1,37 @@
+import argon2 from "argon2";
 import type { FastifyPluginAsync } from "fastify";
-import z from "zod";
+import { usersTable } from "@/database/users";
 import {
-  type ErrorResponse,
-  ErrorResponseSchema,
-} from "../types/ErrorResponse";
-import {
-  type ExampleRequest,
-  ExampleRequestSchema,
-} from "../types/ExampleRequest";
-import {
-  type ExampleResponse,
-  ExampleResponseSchema,
-} from "../types/ExampleResponse";
+  type RegisterUserReq,
+  RegisterUserReqSchema,
+} from "@/types/auth/register/responses";
+import type { BasicResponse, ResponseWithData } from "@/types/basic-responses";
+import { BasicResponseSchema } from "@/types/basic-responses";
 
 const routes: FastifyPluginAsync = async (fastify) => {
   fastify.get(
     "/",
     {
       schema: {
-        description: "Welcome endpoint",
+        description: "Healtchcheck Endpoint",
         response: {
-          200: z.ZodString,
-          400: ErrorResponseSchema,
-          500: ErrorResponseSchema,
+          200: BasicResponseSchema,
+          400: BasicResponseSchema,
+          500: BasicResponseSchema,
         },
       },
     },
     async (_request, reply) => {
       try {
-        return "Welcome to Fastify Template API!";
+        reply.status(200).send({
+          statusCode: 200,
+          error: false,
+          message: ".",
+        });
       } catch (_error) {
         reply.status(500).send({
           statusCode: 500,
-          error: "Internal Server Error",
+          error: true,
           message: "An unexpected error occurred",
         });
       }
@@ -40,49 +39,49 @@ const routes: FastifyPluginAsync = async (fastify) => {
   );
 
   fastify.post<{
-    Body: ExampleRequest;
-    Reply: ExampleResponse | ErrorResponse;
+    Body: RegisterUserReq;
+    Reply: ResponseWithData | BasicResponse;
   }>(
-    "/example",
+    "/api/v1/auth/register",
     {
       schema: {
-        description: "Example endpoint",
-        body: ExampleRequestSchema,
+        description: "Sign up a new user in the system",
+        body: RegisterUserReqSchema,
         response: {
-          200: ExampleResponseSchema,
-          400: ErrorResponseSchema,
-          500: ErrorResponseSchema,
-        },
+          200: BasicResponseSchema,
+          400: BasicResponseSchema,
+          500: BasicResponseSchema,
+        }
       },
     },
     async (request, reply) => {
+      const { database } = fastify;
+
+      const { email, password, fullName } = request.body;
+      const hashedPassword = await argon2.hash(password);
+
       try {
-        const { name, age } = request.body;
-
-        // Example validation
-        if (age < 0 || age > 150) {
-          return reply.status(400).send({
-            statusCode: 400,
-            error: "Bad Request",
-            message: "Age must be between 0 and 150",
-          });
-        }
-
-        return {
-          message: "Success",
-          data: {
-            name,
-            age,
-            timestamp: Date.now(),
-          },
-        };
-      } catch (_error) {
+        await database.insert(usersTable).values({
+          email,
+          password: hashedPassword,
+          fullName,
+          isActive: true,
+        });
+      } catch (error) {
         reply.status(500).send({
           statusCode: 500,
-          error: "Internal Server Error",
-          message: "An unexpected error occurred",
+          error: true,
+          message: error instanceof Error ? error.message : "Unknown Error",
         });
+
+        return;
       }
+
+      reply.status(200).send({
+        statusCode: 200,
+        error: false,
+        message: "User created succesfully",
+      });
     },
   );
 };
