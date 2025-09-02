@@ -53,7 +53,7 @@ done
 # Run environment-specific command
 if [ "$NODE_ENV" = "development" ]; then
   echo "Running development startup command..."
-  watchexec -r -w ./ --poll='5s' 'npm run dev'
+  watchexec -r -w ./src -w ./package.json --poll='5s' 'npm run dev'
 elif [ "$NODE_ENV" = "production" ]; then
   echo "Running production startup command..."
   node bin/server.js
